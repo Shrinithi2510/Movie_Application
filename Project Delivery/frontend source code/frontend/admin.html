@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="assets/css/admin.css">
+    <link rel="stylesheet" href="assets/css/notification.css">
+    <link rel="stylesheet" href="assets/css/payment.css">
+    <link rel="stylesheet" href="assets/css/loan.css">
+</head>
+
+<body>
+    <button id="add-contact-btn" type="button" onclick="openContactPopup()">
+        <img src="assets/images/phone book.png" alt="Add Contact">
+    </button>
+    <div class="wrapper">
+        <div class="sidebar">
+            <div id="profile-container">
+                <img id="profile-pic" width="100" height="100">
+                <h3 id="user-name"></h3>
+            </div>
+            <ul>
+                <li><button id="dashboard-btn">Dashboard</button></li>
+                <li><button id="user-management-btn">Add Money</button></li>
+                <li><button id="transaction-management-btn">Send Money</button></li>
+                <li><button id="profile-management-btn">Transaction History</button></li>
+                <li><button id="settings-btn">Apply Loan</button></li>
+                <li><button id="check-status-btn">Loan Status Check</button></li>
+                <li><button id="pay-loan-btn">Pay Loan</button></li>
+                <li><button id="requestMoneyBtnCopy1"> Request Money</button></li>
+                <li><button id="edit-profile-btn">Edit Profile</button></li>
+                <li><button id="Notification-btn">Notification <span id="notification-count"
+                            class="badge"></span></button></li>
+
+                <li><button id="logout-btn">Log out</button></li>
+            </ul>
+        </div>
+
+        <div class="content">
+            <!-- ====================================================DASHBOARD SESSION -->
+            <div id="dashboard" class="box">
+                <h2>Dashboard</h2>
+                <div id="server-error-dashboard"
+                    style="display:none; background-color: #f8d7da; color: #721c24; padding: 10px; margin: 10px auto; text-align: center; font-weight: bold; border: 1px solid #f5c6cb; border-radius: 5px; max-width: 500px;">
+                    🚨 Try to reach server...
+                </div>
+                <div id="server-online-dashboard"
+                    style="display:none; background-color: #d4edda; color: #155724; padding: 10px; margin: 10px auto; text-align: center; font-weight: bold; border: 1px solid #c3e6cb; border-radius: 5px; max-width: 500px;">
+                    ✅ Server is back online!
+                </div>
+                <img src="assets/images/SafeBharat Bank Logo Design.png" alt="SafeBharat Bank Logo" class="bank-logo">
+                <div>
+                    <p style="text-align: center;">Welcome to the Dashboard.</p>
+
+                </div>
+                <br>
+                <div style="text-align: center;">
+                    <h1 class="walletgo"><span class="w">Wallet</span><span class="g">Go</span></h1>
+                </div>
+
+                </h3>
+
+                <div class="top-bar">
+                    <div class="logo">WalletGo Admin</div>
+
+                    <div id="network-speed" class="network-speed">🌐 Checking...</div>
+                </div>
+                <br>
+                <div class="datetime-container" id="date-time-dashboard">
+                    <span id="date-time"></span>
+                </div>
+                <div id="dashboard-section" class="section">
+                    <div id="profile-container-dashboard">
+                        <img id="profile-pic-dashboard" width="100" height="100">
+                        <h3 id="user-name-dashboard"></h3>
+                    </div>
+                    <br>
+                    <div class="dashboard-row">
+                        <div class="dashboard-item">
+                            <p><strong>Full Name:</strong> <span id="fullname"></span></p>
+                        </div>
+                        <div class="dashboard-item">
+                            <p><strong>Mobile:</strong> <span id="mobile"></span></p>
+                        </div>
+                    </div>
+                    <div class="dashboard-row">
+                        <div class="dashboard-item">
+                            <p><strong>Aadhar:</strong> <span id="aadhar"></span></p>
+                        </div>
+                        <div class="dashboard-item">
+                            <p><strong>PAN:</strong> <span id="pan"></span></p>
+                        </div>
+                    </div>
+                    <div class="dashboard-row">
+                        <div class="dashboard-item">
+                            <p><strong>Address:</strong> <span id="address"></span></p>
+                        </div>
+                        <div class="dashboard-item">
+                            <p><strong>Email:</strong> <span id="email"></span></p>
+                        </div>
+                    </div>
+                    <div class="dashboard-row">
+                        <div class="dashboard-item">
+                            <p><strong>Status:</strong> <span id="status"></span></p>
+                        </div>
+                        <div class="dashboard-item">
+                            <p><strong>Balance:</strong> ₹<span id="balance"></span></p>
+                        </div>
+                    </div>
+                    <div class="security-alert-box">
+                        <div class="alert-icon">🔒</div>
+                        <div class="alert-message">
+                            <strong>Security Tip:</strong> Never share your Aadhar number, password, or OTP with
+                            anyone.<br>
+                            Avoid public Wi-Fi for transactions. Regularly update your payment password
+                            <span class="highlight">Stay safe, bank smart!</span>
+                        </div>
+                    </div>
+                    <p style="text-align: center;">Note : It is Advised Properly logging out from this device ones done
+                        !</p>
+                    <!-- <div style="text-align: center; margin-top: 10px;">
+                        <a href="assets/images/Cover Letter.pdf" download>
+                            <button
+                                style="padding: 10px 20px; font-weight: bold; background-color: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                                📥 Download Bank Usage Manual
+                            </button>
+                        </a>
+                    </div> -->
+
+                </div>
+            </div>
+
+
+      <!-- ====================================================ADD MONEY SESSION START -->
+            <div id="user-management" class="box" style="display: none;">
+                <h2>Add your Money to the Wallet here</h2>
+                <img src="assets/images/SafeBharat Bank Logo Design.png" alt="SafeBharat Bank Logo" class="bank-logo">
+                <div id="server-error-sendMoney"
+                    style="display:none; background-color: #f8d7da; color: #721c24; padding: 10px; margin: 10px auto; text-align: center; font-weight: bold; border: 1px solid #f5c6cb; border-radius: 5px; max-width: 500px;">
+                    🚨 Try to reach server...
+                </div>
+                <div style="text-align: center;">
+                    <h1 class="walletgo"><span class="w">Wallet</span><span class="g">Go</span></h1>
+                </div>
+                <p style="text-align: center; font-weight: bold; ; font-size: 16px;">
+                    Note: You can safely add funds to your account up to <span>₹25,00,000 per day</span>.
+                    Enjoy secure and hassle-free transactions anytime, anywhere with WalletGo!
+                </p>
+                <div class="custom-alert">
+                    <div class="alert-icon">🔒</div>
+                    <div class="alert-message">
+                        <strong>Personal Tip:</strong> It is advised not to perform a transaction when the server shows
+                        a downtime message or something else!<br>
+                        <span class="highlight">Stay safe, bank smart!</span>
+                    </div>
+                </div>
+                <div class="dashboard-row">
+                    <div class="dashboard-item">
+                        <p><strong>Aadhar Number:</strong></p>
+                        <input type="text" id="addmoney-aadhar" placeholder="Enter your Aadhaar number" maxlength="12"
+                            minlength="12" pattern="\d{12}" required />
+
+                    </div>
+                    <div class="dashboard-item">
+                        <p><strong>PAN Number:</strong></p>
+                        <input type="text" id="addmoney-pan" placeholder="Enter your PAN number" maxlength="10">
+                    </div>
+                </div>
+                <div class="dashboard-row">
+                    <div class="dashboard-item">
+                        <p><strong>Gmail ID:</strong></p>
+                        <input type="email" id="addmoney-gmail" placeholder="Enter your Gmail ID">
+                    </div>
+                    <div class="dashboard-item">
+                        <p><strong>Payment Password:</strong></p>
+                        <input type="password" id="addmoney-password" placeholder="Enter Payment Password">
+                        <p>
+                            Generate your Payment Password here
+                            <a href="#" class="small-button" onclick="goToGeneratePassword()">Generate</a>
+                        </p>
+                    </div>
+                </div>
+                <div class="dashboard-row" style="justify-content: center;">
+                    <div class="dashboard-item" style="text-align: center; width: 100%;">
+                        <p><strong>Amount :</strong></p>
+                        <input type="email" id="addmoney" placeholder="Enter your Amount in Indian Rupees"
+                            maxlength="6">
+                    </div>
+                </div>
+                <div class="dashboard-row" style="justify-content: center;">
+                    <div class="dashboard-item" style="text-align: center; width: 100%;">
+                        <button id="addmoney-submit-btn" onclick="showPaymentPopup()">Submit</button>
+                        <div class="dashboard-row" style="justify-content: center;">
+                            <div class="dashboard-item" style="text-align: center; width: 100%;">
+                                <p id="addmoney-status-message" style="color: red; font-weight: bold;"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p style="text-align: center;">Note : Razorpay test mode has a maximum allowed transaction limit,
+                    usually <strong>₹5,00,000 </strong>per transaction.</p>
+                <div class="request-money-section">
+                    <div class="request-money-info">
+                        <h3>Now you can Request Money from your Contacts</h3>
+                        <ul>
+                            <li>🔹 Select a contact from your saved contacts.</li>
+                            <li>🔹 Enter the amount you want to request.</li>
+                            <li>🔹 Add an optional message for context.</li>
+                            <li>🔹 Click <strong>Send Request</strong> to notify the user instantly.</li>
+                        </ul>
+                        <p class="highlight">💡 Tip: You can only request from users in your contacts for security
+                            reasons.</p>
+
+                        <button id="requestMoneyBtn" class="modern-btn">💸 Request Money</button>
+                    </div>
+                </div>
+                <div class="security-alert-box">
+                    <div class="alert-icon">🔒</div>
+                    <div class="alert-message">
+                        <strong>Security Tip:</strong> Never share your Aadhar number, password, or OTP with anyone.<br>
+                        Avoid public Wi-Fi for transactions. Regularly update your payment password.<br>
+                        <span class="highlight">Stay safe, bank smart!</span>
+                    </div>
+                </div>
+            </div>
+
+
+
+   <!-- ====================================================SEND MONEY SESSION START -->
+            <div id="transaction-management" class="box" style="display: none;">
+                <h2>Send Money to User</h2>
+                <img src="assets/images/SafeBharat Bank Logo Design.png" alt="SafeBharat Bank Logo" class="bank-logo">
+                <div style="text-align: center;">
+                    <h1 class="walletgo"><span class="w">Wallet</span><span class="g">Go</span></h1>
+                </div>
+                <p>Manage transactions here.</p>
+                <div id="server-error-sendMoney"
+                    style="display:none; background-color: #f8d7da; color: #721c24; padding: 10px; margin: 10px auto; text-align: center; font-weight: bold; border: 1px solid #f5c6cb; border-radius: 5px; max-width: 500px;">
+                    🚨 Try to reach server...
+                </div>
+                <div class="security-alert-box">
+                    <div class="alert-icon">🔒</div>
+                    <div class="alert-message">
+                        <strong>Personal Tip:</strong> Please enter your recipient's Aadhaar number carefully to avoid
+                        any errors.<br>
+                        If any user is not found and money is deducted, Don't worry , money will be credited back to
+                        your account within 24 hours.<br>
+                        <span class="highlight">Stay safe, bank smart!</span>
+                    </div>
+                </div>
+                <p style="text-align: center; font-weight: bold; ">
+                    Note: You can send funds up to <span>₹20,00,000 per day</span>.
+                    Enjoy safe and seamless transactions anytime with WalletGo!
+                </p>
+                <br>
+                <div class="dashboard-row">
+                    <div class="dashboard-item">
+                        <p><strong>Receiver Aadhar Number or Mobile Number:</strong></p>
+                        <input type="text" id="sendmoney-aadhar-Reciever"
+                            placeholder="Type...searching contact or enter mobile or aadhar number to send" maxlength="12"
+                            oninput="searchContacts(this.value)">
+                        <div id="contact-suggestions" class="suggestions-box"></div>
+                        <br>
+                    </div>
+
+                    <div class="dashboard-item">
+                        <p><strong>Your PAN Number:</strong></p>
+                        <input type="text" id="sendmoney-pan-yours"
+                            placeholder="Enter Your PAN number" maxlength="10">
+                    </div>
+                </div>
+
+                <div class="dashboard-row">
+                    <div class="dashboard-item">
+                        <p><strong>Your Login Password</strong></p>
+                        <input type="text" id="sendmoney-gmail-yours"
+                            placeholder="Enter your Login Password">
+                    </div>
+                    <div class="dashboard-item">
+                        <p><strong>Your Payment Password:</strong></p>
+                        <input type="password" id="sendmoney-password-yours"
+                            placeholder="Enter your Payment Password">
+                        <p>
+                            Generate your Payment Password here
+                            <a href="#" class="small-button" onclick="goToGeneratePassword()">Generate</a>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="dashboard-row" style="justify-content: center;">
+                    <div class="dashboard-item" style="text-align: center; width: 100%;">
+                        <p><strong>Amount to send :</strong></p>
+                        <input type="text" id="sendmoney-yours" placeholder="Enter your Amount in Indian Rupees">
+                    </div>
+                </div>
+
+                <div class="dashboard-row" style="justify-content: center;">
+                    <div class="dashboard-item" style="text-align: center; width: 100%;">
+                        <button id="sendmoney-submit-btn">Submit</button>
+
+                        <div class="dashboard-row" style="justify-content: center;">
+                            <div class="dashboard-item" style="text-align: center; width: 100%;">
+                                <p id="sendmoney-status-message" style="color: red; font-weight: bold;"></p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <p style="text-align: center;">Note: This payment system is designed by WalletGo. You can send up to
+                    <strong>₹9,00,000 </strong>per transaction.
+                </p>
+
+
+                <div class="fancy-alert-box">
+                    <div class="fancy-icon">🔒</div>
+                    <div class="fancy-content">
+                        <h3>Heads Up!</h3>
+                        <p>
+                            Now you can apply for <strong>Education Loan</strong> in WalletGo.
+                        </p>
+                        <p>
+                            Note : The user must be <strong>Student</strong> holding this Account (not him/her Parents
+                            can apply for this loan).<br>
+                            The Student can apply for <strong>UG ,PG, ABROAD</strong> education loan in our website.
+                        </p>
+                        <div class="fancy-footer">✨ Stay safe, bank smart!</div>
+                    </div>
+                </div>
+
+            </div>
+
+   <!-- ====================================================TNX START -->
+            <div id="profile-management" class="box">
+                <h2>Transaction History</h2>
+                <img src="assets/images/SafeBharat Bank Logo Design.png" alt="SafeBharat Bank Logo" class="bank-logo">
+                <div style="text-align: center;">
+                    <h1 class="walletgo"><span class="w">Wallet</span><span class="g">Go</span></h1>
+                </div>
+                <div class="custom-alert">
+                    <div class="alert-icon">🔒</div>
+                    <div class="alert-message">
+                        <strong>Personal Tip:</strong>If your are not able to find your recent Transaction History ,
+                        Kindly do refresh this page every 15 seconds !, you can also find your Transaction History using
+                        UTR ID<br>
+                        <span class="highlight">Stay safe, bank smart!</span>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 15px;">
+                    <input type="text" id="utrSearch" placeholder="Enter UTR ID" style="padding: 8px; width: 250px;">
+                    <button id="searchBtn" style="padding: 8px 12px;">Search</button>
+                    <button id="clearSearchBtn" style="padding: 8px 12px;">Clear</button>
+                </div>
+                <table id="transactionsTable" border="1">
+                    <thead>
+                        <tr>
+                            <th>UTR ID</th>
+                            <th>Sender</th>
+                            <th>Receiver</th>
+                            <th>Credited</th>
+                            <th>Debited</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+   <!-- ====================================================LOAN APPLY START -->
+            <div id="settings" class="loan-container box" style="display: none;">
+                <h2>Apply for Loan</h2>
+                <img src="assets/images/SafeBharat Bank Logo Design.png" alt="SafeBharat Bank Logo" class="bank-logo">
+                <div style="text-align: center;">
+                    <h1 class="walletgo"><span class="w">Wallet</span><span class="g">Go</span></h1>
+                </div>
+                <br>
+                <div class="loan-type-selector">
+                    <button onclick="showLoanForm('ug')">UG Loan</button>
+                    <button onclick="showLoanForm('pg')">PG Loan</button>
+                    <button onclick="showLoanForm('abroad')">Abroad Loan</button>
+                </div>
+
+                <div id="already-applied-message"
+                    style="display: none; color: red; margin-top: 20px; text-align: center; font-weight: bold; font-size: 16px;">
+                    You have already applied for loan. Please wait for verification and click Loan Status Check button
+                    for Next Update.
+                </div>
+                <div id="no-count-already-applied-message"
+                    style="display: none; color: red; margin-top: 20px; text-align: center; font-weight: bold; font-size: 16px;">
+                    You have reached the maximum limit of loan applications. No further applications are allowed.
+                </div>
+
+                <div id="not-already-applied-message"
+                    style="display: none; color: rgb(26, 152, 22); margin-top: 20px; text-align: center; font-weight: bold; font-size: 16px;">
+                    The application form has opened below. Kindly fill it out and proceed.
+                </div>
+
+                <div class="reminder-box">
+                    <div class="reminder-icon">⚠️</div>
+                    <div class="reminder-content">
+                        <div class="reminder-title">Friendly Reminder</div>
+                        <div class="reminder-text">
+                            A student can apply for <strong>only one loan at a time</strong>. Once the loan form is
+                            submitted, <strong>they cannot apply for another loan</strong> unless the previous one is
+                            paid.<br><br>
+
+                            The loan must be applied <strong>only by the student holding the account</strong>.
+                            <strong>Parents or guardians are not allowed</strong> to apply on behalf of the
+                            student.<br><br>
+
+                            Students can apply for <strong>UG, PG, or Abroad Education Loans</strong> through our
+                            website.<br><br>
+
+                            <strong>You are eligible to apply for a maximum of 3 loans only.</strong> Any loan
+                            applications submitted beyond this limit will <strong>not be accepted</strong>.<br><br>
+
+                            After submitting a loan application, a <strong>unique Loan ID</strong> will be generated.
+                            You can track your application by clicking on <strong>"Loan Status"</strong>.<br><br>
+
+                            Once the loan is sanctioned, <strong>anyone can repay your education loan using their own
+                                bank account</strong>.<br><br>
+
+                            <strong>Your loan will be sanctioned to your bank account within 4 to 5 minutes after
+                                submitting the application and you will also receive a notification by
+                                email.</strong><br><br>
+
+                            <strong>Since we have a strong backend system to validate your details, all entered
+                                information must be accurate.</strong> Otherwise, there is a <strong>99.9% chance that
+                                your loan application will be rejected</strong>.<br>
+                            For your reference, you can find a sample at the end of this page.<br><br>
+
+                            <strong>It is advised to download the sample Loan Application Filling Details by clicking
+                                <u>Download Sample</u> before submitting the form.</strong><br><br>
+
+                            <span class="reminder-footer">Stay safe. Bank smart. 👍</span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 10px;">
+                    <a href="assets/images/Education Loan Application.pdf" download>
+                        <button
+                            style="padding: 10px 20px; font-weight: bold; background-color: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                            📥 Download Loan Application Sample
+                        </button>
+                    </a>
+                </div>
+                <bR>
+                <form id="ug-loan-form" class="loan-form" style="display: none;">
+                    <h3>UG Education Loan Application</h3>
+                    <label for="name">Name (As per displayed below in Profile Pic)</label>
+                    <input id="name" type="text" placeholder="Enter your full name eg. Srinithi">
+
+                    <label for="age">Age</label>
+                    <input id="age" type="number" placeholder="Enter your age eg. 22"
+                        oninput="if(this.value.length > 3) this.value = this.value.slice(0,3);">
+
+
+                    <label for="dob">DOB</label>
+                    <input id="dob" type="date" placeholder="Enter your date of birth">
+
+                    <label for="tenth-percentage">10th Grade Percentage</label>
+                    <input id="tenth-percentage" type="text" placeholder="Enter your 10th grade percentage eg. 90"
+                        maxlength="2">
+
+                    <label for="twelfth-percentage">12th Grade Percentage</label>
+                    <input id="twelfth-percentage" type="text" placeholder="Enter your 12th grade percentage eg. 95"
+                        maxlength="2">
+
+                    <label for="university-name">College/University Name</label>
+                    <input id="university-name" type="text"
+                        placeholder="Enter your college/university name eg. PSG Institute of Technology">
+
+                    <label for="course-name">Course Name</label>
+                    <input id="course-name" type="text" placeholder="Enter your course name eg. Computer Science"
+                        maxlength="35">
+
+                    <label for="course-duration">Course Duration</label>
+                    <input id="course-duration" type="text" placeholder="Enter your course duration eg. 3"
+                        maxlength="1">
+
+                    <label for="counseling-code">UGC/AICTE Counseling Code</label>
+                    <input id="counseling-code" type="text"
+                        placeholder="Enter the counseling code eg. 2727 if not counseling 0000" maxlength="4">
+
+                    <label for="aadhaar-card">Aadhaar Card</label>
+                    <input id="aadhaar-card" type="text" placeholder="Enter your Aadhaar number eg. 123456789123"
+                        maxlength="12">
+
+                    <label for="pan-card">PAN Card (Student or Parent/Guardian)</label>
+                    <input id="pan-card" type="text" placeholder="Enter your PAN card number eg. ABCDE1234F"
+                        maxlength="10">
+
+                    <label for="father-income">Annual Income of Father</label>
+                    <input id="father-income" type="text" placeholder="Enter the annual income eg. 500000"
+                        maxlength="8">
+
+                    <label for="collateral-documents">Collateral Documents</label>
+                    <input id="collateral-documents-ug" type="file" name="collateralDocuments" multiple>
+
+                    <label for="loan-amount">Loan Amount Needed</label>
+                    <input id="loan-amount" type="text" placeholder="Enter the loan amount eg. 600000" maxlength="8">
+
+                    <!-- <input id="loan-amount" type="text" placeholder="Enter the loan amount needed"> -->
+                    <div class="pulse-alert-box-ug" style="display: none;">
+                        <p id="message-loan-ug">fgfgfg</p>
+                    </div>
+                    <div class="loan-submit-center">
+                        <button type="submit" class="loan-submit-btn">Submit</button>
+                    </div>
+                </form>
+
+                <form id="pg-loan-form" class="loan-form" style="display: none;">
+                    <h3>PG Education Loan Application</h3>
+                    <label for="pg-name">Name (As per displayed below in Profile Pic)</label>
+                    <input id="pg-name" type="text" placeholder="Enter your full name eg. Srinithi">
+                    <label for="pg-age">Age</label>
+                    <input id="pg-age" type="number" placeholder="Enter your age eg. 22"
+                        oninput="if(this.value.length > 3) this.value = this.value.slice(0,3);">
+                    <label for="pg-dob">DOB</label>
+                    <input id="pg-dob" type="date" placeholder="Enter your date of birth">
+                    <label for="pg-tenth-percentage">10th Grade Percentage</label>
+                    <input id="pg-tenth-percentage" type="text" placeholder="Enter your 10th grade percentage eg. 95"
+                        maxlength="2">
+                    <label for="pg-twelfth-percentage">12th Grade Percentage</label>
+                    <input id="pg-twelfth-percentage" type="text" placeholder="Enter your 12th grade percentage eg. 96"
+                        maxlength="2">
+                    <label for="pg-cgpa">Final CGPA</label>
+                    <input id="pg-cgpa" type="text" placeholder="Enter your final CGPA eg. 9.8" maxlength="2">
+                    <label for="pg-university-name">College/University Name</label>
+                    <input id="pg-university-name" type="text"
+                        placeholder="Enter your college/university name eg. PSG Institute of Technology">
+                    <label for="pg-course-name">Course Name</label>
+                    <input id="pg-course-name" type="text" placeholder="Enter your course name eg. Computer Science">
+                    <label for="pg-course-duration">Course Duration</label>
+                    <input id="pg-course-duration" type="text" placeholder="Enter your course duration eg. 2"
+                        maxlength="1">
+                    <label for="pg-counseling-code">UGC/AICTE Counseling Code</label>
+                    <input id="pg-counseling-code" type="text"
+                        placeholder="Enter the counseling code eg. 2727 if not Counseling 0000" maxlength="4">
+                    <label for="pg-aadhaar-card">Aadhaar Card</label>
+                    <input id="pg-aadhaar-card" type="text" placeholder="Enter your Aadhaar number eg. 123456789123"
+                        maxlength="12">
+                    <label for="pg-pan-card">PAN Card (Student)</label>
+                    <input id="pg-pan-card" type="text" placeholder="Enter your PAN card number eg. ABCDE1234F"
+                        maxlength="10">
+                    <label for="pg-father-income">Annual Income of Father</label>
+                    <input id="pg-father-income" type="text" placeholder="Enter the annual income eg. 500000"
+                        maxlength="8">
+                    <label for="collateral-documents">Collateral Documents</label>
+                    <input id="collateral-documents-pg" type="file" name="collateralDocuments" multiple>
+                    <label for="pg-loan-amount">Loan Amount Needed</label>
+                    <input id="pg-loan-amount" type="text" placeholder="Enter the loan amount needed eg. 600000"
+                        maxlength="7">
+                    <div class="pulse-alert-box-pg" style="display: none;">
+                        <p id="message-loan-pg">🚨 Server error! Try again later.</p>
+                    </div>
+                    <div class="loan-submit-center">
+                        <button type="submit" class="loan-submit-btn">Submit</button>
+                    </div>
+                </form>
+
+                <form id="abroad-loan-form" class="loan-form" style="display: none;">
+                    <h3>Abroad Education Loan Application</h3>
+                    <label for="abroad-name">Name (As per displayed below in Profile Pic)</label>
+                    <input id="abroad-name" type="text" placeholder="Enter your full name eg. Srinithi">
+                    <label for="father-name">Father Name</label>
+                    <input id="father-name" type="text" placeholder="Enter your father's name eg. josep">
+                    <label for="mother-name">Mother Name</label>
+                    <input id="mother-name" type="text" placeholder="Enter your mother's name eg. Merlin">
+                    <label for="community">Community</label>
+                    <input id="community" type="text" placeholder="Enter your community eg. BC,SC,MBC,OC."
+                        maxlength="4">
+                    <label for="abroad-age">Age</label>
+                    <input id="abroad-age" type="number" placeholder="Enter your age eg. 22"
+                        oninput="if(this.value.length > 3) this.value = this.value.slice(0,3);">
+                    <label for="abroad-dob">DOB</label>
+                    <input id="abroad-dob" type="date" placeholder="Enter your date of birth">
+                    <label for="abroad-tenth-percentage">10th Grade Percentage</label>
+                    <input id="abroad-tenth-percentage" type="text"
+                        placeholder="Enter your 10th grade percentage eg. 91" maxlength="2">
+                    <label for="abroad-twelfth-percentage">12th Grade Percentage</label>
+                    <input id="abroad-twelfth-percentage" type="text"
+                        placeholder="Enter your 12th grade percentage eg. 88" maxlength="2">
+                    <label for="abroad-ug-pg">Applying for UG or PG</label>
+                    <input id="abroad-ug-pg" type="text" placeholder="Enter UG or PG" maxlength="2">
+                    <label for="university-name-abroad">University Name</label>
+                    <input id="university-name-abroad" type="text"
+                        placeholder="Enter university name eg. Harvard University">
+                    <label for="course-name-abroad">Course Name</label>
+                    <input id="course-name-abroad" type="text" placeholder="Enter course name eg. Computer Science">
+                    <label for="course-duration-abroad">Course Duration</label>
+                    <input id="course-duration-abroad" type="text" placeholder="Enter course duration eg. 2"
+                        maxlength="1">
+                    <label for="aadhaar-card-abroad">Aadhaar Card</label>
+                    <input id="aadhaar-card-abroad" type="text" placeholder="Enter Aadhaar number eg. 123456789123"
+                        maxlength="12">
+                    <label for="pan-card-abroad">PAN Card (Student)</label>
+                    <input id="pan-card-abroad" type="text" placeholder="Enter PAN card number eg. ABCDE1234F"
+                        maxlength="10">
+                    <label for="father-income-abroad">Annual Income of Father</label>
+                    <input id="father-income-abroad" type="text" placeholder="Enter father's annual income eg. 800000"
+                        maxlength="8">
+                    <label for="collateral-documents">Collateral Documents</label>
+                    <input id="collateral-documents-abroad" type="file" name="collateralDocuments" multiple>
+                    <label for="travel-expenses">Travel & Living Expenses Estimate</label>
+                    <input id="travel-expenses" type="text" placeholder="Enter travel & living expenses eg.8000000"
+                        maxlength="8">
+                    <label for="loan-amount-abroad">Loan Amount Needed</label>
+                    <input id="loan-amount-abroad" type="text" placeholder="Enter loan amount needed eg.2000000"
+                        maxlength="8">
+                    <div class="pulse-alert-box-abroad" style="display: none;">
+                        <p id="message-loan-abroad"></p>
+                    </div>
+                    <div class="loan-submit-center">
+                        <button type="submit" class="loan-submit-btn">Submit</button>
+                    </div>
+                </form>
+
+
+                <div class="custom-alert">
+                    <div class="alert-icon">❗</div>
+                    <div class="alert-message">
+                        <h2 style="text-align: center;">Reason for Rejection of Loan Application - Read carefully before
+                            submitting</h2>
+                        <p class="intro">To prevent loan application rejection, please read and follow these points
+                            <strong>before submitting</strong>:
+                        </p>
+                        <ul class="alert-list">
+                            <li>✅ Name must match your Registered Name</li>
+                            <li>✅ Enter your father's and mother's names correctly (if asked).</li>
+                            <li>✅ Age must match your Date of Birth (DOB).</li>
+                            <li>✅ 10th grade percentage must be between <strong>0% - 99%</strong>.</li>
+                            <li>✅ 12th grade percentage must be between <strong>0% - 99%</strong>.</li>
+                            <li>✅ College name should be correctly entered.</li>
+                            <li>✅ Course name should be correct and complete.</li>
+                            <li>✅ Course duration must be between <strong>2 to 4 years</strong>.</li>
+                            <li>✅ UGC/AICTE Counseling Code must be 4 digits (e.g., <strong>2727</strong>).</li>
+                            <li>✅ Aadhaar number should match your <strong>account’s Aadhaar</strong>.</li>
+                            <li>✅ PAN card number should be the <strong>same as your account’s PAN</strong>.</li>
+                            <li>✅ Annual income:
+                                <ul>
+                                    <li><strong>&lt; ₹5 Lakh</strong> for UG and PG</li>
+                                    <li><strong>&lt; ₹10 Lakh</strong> for Abroad Education</li>
+                                </ul>
+                            </li>
+                            <li>✅ Collateral documents can be any valid proof—even a white page.</li>
+                            <li>✅ Travel & Living Estimate = <strong>Total Loan - College Fees</strong><br>
+                                (e.g., ₹50,00,000 - ₹40,00,000 = ₹10,00,000 → Enter ₹10,00,000)</li>
+                            <li>✅ Final year CGPA must be <strong>greater than 8</strong>.</li>
+                            <li>✅ Total Loan Amount = <strong>Per Year Fee × Duration</strong><br>
+                                (e.g., ₹50,000 × 4 = ₹2,00,000 → Enter ₹2,00,000)</li>
+                            <li>✅ As per terms and conditions:
+                                <ul>
+                                    <li><strong>UG Loan:</strong> ₹3,00,000 per year × 4 years =
+                                        <strong>₹12,00,000</strong>
+                                    </li>
+                                    <li><strong>PG Loan:</strong> ₹3,00,000 per year × 2 years =
+                                        <strong>₹6,00,000</strong>
+                                    </li>
+                                    <li><strong>Abroad UG Loan:</strong> ₹6,00,000 per year × 4 years =
+                                        <strong>₹24,00,000</strong>
+                                    </li>
+                                    <li><strong>Abroad PG Loan:</strong> ₹5,00,000 per year × 2 years =
+                                        <strong>₹10,00,000</strong>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                        <p class="highlight">✅ Ensure accuracy to avoid rejection. Bank smart!</p>
+                    </div>
+                </div>
+
+            </div>
+
+
+
+   <!-- ====================================================LOAN CHECK START -->
+            <div id="check-loan-status-box" class="box" style="display: none;">
+                <h2>Check Loan Status</h2>
+                <img src="assets/images/SafeBharat Bank Logo Design.png" alt="SafeBharat Bank Logo" class="bank-logo">
+                <div style="text-align: center;">
+                    <h1 class="walletgo"><span class="w">Wallet</span><span class="g">Go</span></h1>
+                </div>
+                <div id="loan-status-info" class="loan-status-info">
+                    <h3>ℹ️ Loan Process Information</h3>
+                    <ul class="loan-status-steps">
+                        <li><strong>Processing:</strong> Once you apply for a loan, the system verifies your entered
+                            details. During this stage, your status will be marked as <span
+                                class="status processing">Processing</span>.</li>
+
+                        <li><strong>Loan Sanctioned:</strong> If verification is successful, your loan will be
+                            sanctioned. Status will be marked as <span class="status sanctioned">Loan Sanctioned</span>.
+                            <br><small>⚠️ Once sanctioned, you cannot delete your wallet account until the full loan is
+                                settled.</small>
+                        </li>
+
+                        <li><strong>Repayment Started:</strong> After you begin repaying your loan, the status will
+                            update to <span class="status repayment">Repayment Started</span>. The repayment amount will
+                            be shown below the sanctioned loan.</li>
+
+                        <li><strong>Loan Closed:</strong> Once you have fully repaid your loan, the status will be
+                            marked as <span class="status closed">Loan Closed</span> and the payable amount will be
+                            updated to <strong>₹0</strong>.</li>
+
+                        <li><strong>Rejected:</strong> If any correction or invalid details are found during
+                            verification, your loan will be marked as <span class="status rejected">Rejected</span>. You
+                            will also receive an email explaining the reason for rejection.</li>
+                    </ul>
+                </div>
+
+                <div id="loan-status-list" class="loan-status-container"></div>
+            </div>
+
+
+
+   <!-- ====================================================PAY LOAN START -->
+            <div id="Pay-Loan-box" class="box" style="display: none;">
+                <h2>Pay Your Loan</h2>
+                <img src="assets/images/SafeBharat Bank Logo Design.png" alt="SafeBharat Bank Logo" class="bank-logo">
+                <div style="text-align: center;">
+                    <h1 class="walletgo"><span class="w">Wallet</span><span class="g">Go</span></h1>
+                </div>
+                <div class="loan-info">
+                    <p>
+                        💡 You can repay your loan amount through split payments, and you are also allowed
+                        to pay another person's loan on their behalf.
+                        This payment system is designed to accept payments of up to
+                        <strong>₹20,00,000</strong> per transaction.
+                    </p>
+                </div>
+
+                <div class="search-section">
+                    <label for="applicationIdInput">Enter Application ID:</label>
+                    <input type="text" id="applicationIdInput" placeholder="Application ID">
+                    <button id="searchLoanBtn">Search</button>
+                </div>
+
+                <div id="loanDetails" class="loan-details" style="display: none;">
+                    <p><strong>Application ID:</strong> <span id="detailApplicationId"></span></p>
+                    <p><strong>Name:</strong> <span id="detailName"></span></p>
+                    <p><strong>Aadhaar Card:</strong> <span id="detailAadhaar"></span></p>
+                    <p><strong>Payable Amount:</strong> ₹<span id="detailLoanAmount"></span></p>
+
+                    <div class="payment-section">
+                        <label for="payAmount">Enter Amount to Pay:</label>
+                        <input type="number" id="payAmount" placeholder="Amount">
+                        <button id="payLoanBtn">Pay</button>
+                    </div>
+                </div>
+
+                <div id="loanMessage"></div>
+            </div>
+
+
+
+
+   <!-- ====================================================EDIT PROFILE START -->
+            <div id="edit-profile" class="box" style="display: none;">
+                <h2>Edit Profile</h2>
+                <img src="assets/images/SafeBharat Bank Logo Design.png" alt="SafeBharat Bank Logo" class="bank-logo">
+                <div style="text-align: center;">
+                    <h1 class="walletgo"><span class="w">Wallet</span><span class="g">Go</span></h1>
+                </div>
+                <div class="classic-alert">
+                    <h3>🔒 Personal Tip</h3>
+                    <p>
+                        In this <strong>Edit Profile</strong> section you can modify your display picture, change
+                        password,
+                        change email, change address, change mobile number, change payment password, and even take
+                        action
+                        on your account. It is advisable to do one thing at a time, because each option requires
+                        <strong>OTP verification</strong>.
+                    </p>
+                </div>
+
+                <div id="server-error-editProfile"
+                    style="display:none; background-color: #f8d7da; color: #721c24; padding: 10px; margin: 10px auto; text-align: center; font-weight: bold; border: 1px solid #f5c6cb; border-radius: 5px; max-width: 500px;">
+                    🚨 Try to reach server...
+                </div>
+                <div class="form-group">
+                    <h2
+                        style="position:relative;text-align:center;font-size:22px;font-weight:700;color:#023e8a;margin:20px auto;display:inline-block;padding-bottom:8px;">
+                        Take Picture
+                    </h2>
+                    <hr
+                        style="width:120px;height:3px;background:#0077b6;border:none;border-radius:3px;margin:-10px auto 20px auto;">
+                    <label>Take a Picture (Make sure to Enable Allow Camera Access and disable Antivirus) </label><br>
+                    <video id="cameraPreview" width="300" height="200" autoplay style="display: none;"></video>
+                    <canvas id="snapshotCanvas" width="300" height="200" style="display: none;"></canvas>
+                    <h5 id="showthenotesofcamera" style="display: none;">Note : Camera will Automatically turn off after
+                        15 seconds</h5>
+                    <button id="startCameraBtn" class="edit-save-btn">Open Camera</button>
+                    <br>
+                    <button id="takeSnapshotBtn" class="edit-save-btn" style="display: none;">Take Picture</button>
+                    <button id="uploadSnapshotBtn" class="edit-save-btn" style="display: none;">Save Taken
+                        Picture</button>
+                </div>
+                <div id="profileUpdateMessage"
+                    style="display:none; text-align:center; background-color:#d4edda; color:#155724; padding:10px; margin-bottom:15px; font-weight:bold; border:1px solid #c3e6cb; border-radius:5px;">
+                </div>
+                <div class="form-group">
+                    <h2
+                        style="position:relative;text-align:center;font-size:22px;font-weight:700;color:#023e8a;margin:20px auto;display:inline-block;padding-bottom:8px;">
+                        Change Display Picture
+                    </h2>
+                    <hr
+                        style="width:120px;height:3px;background:#0077b6;border:none;border-radius:3px;margin:-10px auto 20px auto;">
+                    <label for="profilePic">Upload Profile Picture</label>
+                    <input type="file" id="profilePic" accept="image/*">
+                    <button id="saveProfilePicBtn" class="edit-save-btn">Save Profile Picture</button>
+                </div>
+
+                <div class="form-group">
+                    <h2
+                        style="position:relative;text-align:center;font-size:22px;font-weight:700;color:#023e8a;margin:20px auto;display:inline-block;padding-bottom:8px;">
+                        Change Wallet Password
+                    </h2>
+                    <hr
+                        style="width:120px;height:3px;background:#0077b6;border:none;border-radius:3px;margin:-10px auto 20px auto;">
+                    <h4>Current password should be entered, and the new password must include at least one uppercase
+                        letter, one lowercase letter, one digit, one symbol, and be at least 8 characters long.</h4>
+                    <br>
+                    <label for="oldPassword">Old Password</label>
+                    <input type="password" id="oldPassword" placeholder="Enter old password">
+                    <label for="newPassword">New Password</label>
+                    <input type="password" id="newPassword" placeholder="Enter new password">
+                    <button id="savePasswordBtn" class="edit-save-btn">Save Password</button>
+                    <p id="passwordUpdateMsg" class="form-message"></p>
+                </div>
+
+                <div class="form-group">
+                    <h2
+                        style="position:relative;text-align:center;font-size:22px;font-weight:700;color:#023e8a;margin:20px auto;display:inline-block;padding-bottom:8px;">
+                        Change Mobile Number
+                    </h2>
+                    <hr
+                        style="width:120px;height:3px;background:#0077b6;border:none;border-radius:3px;margin:-10px auto 20px auto;">
+                    <h4 style="text-align:center;">The old mobile number must be entered, and the new mobile number
+                        should contain exactly 10 digits, without +91 or any other characters.</h4>
+                    <br>
+                    <label for="oldMobile">Old Mobile Number</label>
+                    <input type="text" id="oldMobile" placeholder="Enter old mobile number">
+                    <label for="newMobile">New Mobile Number</label>
+                    <input type="text" id="newMobile" placeholder="Enter new mobile number">
+                    <button id="saveMobileBtn" class="edit-save-btn">Save Mobile Number</button>
+                    <p id="mobileUpdateMsg" class="form-message"></p>
+                </div>
+                <div class="form-group">
+                    <h2
+                        style="position:relative;text-align:center;font-size:22px;font-weight:700;color:#023e8a;margin:20px auto;display:inline-block;padding-bottom:8px;">
+                        Change Email Address
+                    </h2>
+                    <hr
+                        style="width:120px;height:3px;background:#0077b6;border:none;border-radius:3px;margin:-10px auto 20px auto;">
+                    <h4 style="text-align:center;">The old email address must be entered, and the new email address
+                        should not be the same as the old one. Both email addresses will go through OTP verification
+                    </h4>
+                    <br>
+                    <label for="oldEmail">Old Email</label>
+                    <input type="email" id="oldEmail" placeholder="Enter old email">
+                    <label for="newEmail">New Email</label>
+                    <input type="email" id="newEmail" placeholder="Enter new email">
+                    <button id="saveEmailBtn" class="edit-save-btn">Save Email</button>
+                    <p id="emailUpdateMsg" class="form-message"></p>
+                </div>
+
+                <div class="form-group">
+                    <h2
+                        style="position:relative;text-align:center;font-size:22px;font-weight:700;color:#023e8a;margin:20px auto;display:inline-block;padding-bottom:8px;">
+                        Change Residential Address
+                    </h2>
+                    <hr
+                        style="width:120px;height:3px;background:#0077b6;border:none;border-radius:3px;margin:-10px auto 20px auto;">
+                    <h4 style="text-align:center;">
+                        Residential address refers to your current place of living, and updating it will go through OTP
+                        verification.
+                    </h4>
+                    <br>
+                    <label for="newAddress">Change Address</label>
+                    <textarea id="newAddress" rows="3" placeholder="Enter new address"></textarea>
+                    <button id="saveAddressBtn" class="edit-save-btn">Save Address</button>
+                    <p id="addressUpdateMsg" class="form-message"></p>
+                </div>
+
+                <div class="form-group">
+                    <h2
+                        style="position:relative;text-align:center;font-size:22px;font-weight:700;color:#023e8a;margin:20px auto;display:inline-block;padding-bottom:8px;">
+                        Immediate Take Action
+                    </h2>
+                    <hr
+                        style="width:120px;height:3px;background:#0077b6;border:none;border-radius:3px;margin:-10px auto 20px auto;">
+                    <h4 style="text-align:center;">
+                        Taking immediate actions is at your own risk. Once the account is deleted, it cannot be
+                        recovered.
+                        For security reasons, this process will go through OTP verification.
+                    </h4>
+                    <br>
+                    <label for="accountAction">Take Action</label>
+                    <select id="accountAction">
+                        <option value="">-- Select Action --</option>
+                        <option value="Active">Activate Account</option>
+                        <option value="Freeze">Freeze Account</option>
+                        <option value="Delete">Delete Account</option>
+                    </select>
+                    <button id="submitActionBtn" class="edit-save-btn">Submit Action</button>
+                    <p id="actionUpdateMsg" class="form-message"></p>
+                </div>
+
+                <div class="form-group">
+                    <h2
+                        style="position:relative;text-align:center;font-size:22px;font-weight:700;color:#023e8a;margin:20px auto;display:inline-block;padding-bottom:8px;">
+                        Payment Password Generation
+                    </h2>
+                    <hr
+                        style="width:120px;height:3px;background:#0077b6;border:none;border-radius:3px;margin:-10px auto 20px auto;">
+                    <h4 style="text-align:center;">
+                        The payment password must contain at least one uppercase letter, one lowercase letter, one
+                        digit, one special symbol, and be a minimum of 8 characters long. This payment password will be
+                        required for adding and sending transactions.
+                    </h4>
+                    <br>
+                    <label for="generatepaymentpassword">Generate New Payment Password</label>
+                    <input type="text" id="generatepaymentpassword" placeholder="Type your new payment password here">
+                    <button id="saveGeneratePasswordBtn" class="edit-save-btn">Save payment password</button>
+                    <p id="paymentPwdMsg" class="form-message"></p>
+                </div>
+                <div id="profileUpdateMessage"></div>
+            </div>
+
+
+
+               <!-- ====================================================NOTIFICATION SESSION  START-->
+            <div id="Notification-box" class="box" style="display: none;">
+                <div class="notification-header">
+                    <h2>Notifications</h2>
+
+                </div>
+
+                <img src="assets/images/SafeBharat Bank Logo Design.png" alt="SafeBharat Bank Logo" class="bank-logo">
+                <div style="text-align: center;">
+                    <h1 class="walletgo"><span class="w">Wallet</span><span class="g">Go</span></h1>
+                </div>
+                <button class="notification-clear-btn" onclick="openNotificationPopup()">Clear All Notification</button>
+                <br><br>
+                <div id="notification-list"></div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <div id="otp-popup" class="otp-popup hidden">
+        <div class="otp-box">
+            <img src="assets/images/SafeBharat Bank Logo Design.png" alt="SafeBharat Bank Logo" class="bank-logo">
+            <h3>An OTP is sent to you Email Address (Update Password) </h3>
+            <input type="text" id="otpInput" placeholder="Enter OTP">
+            <button id="verifyOtpBtn" class="otp-save-btn">Verify OTP</button>
+            <p id="otpMessage"></p>
+        </div>
+    </div>
+
+    <div id="Notification-box" class="box" style="display: none;">
+        <div class="notification-header">
+            <h2>Notifications</h2>
+        </div>
+        <img src="assets/images/SafeBharat Bank Logo Design.png" alt="SafeBharat Bank Logo" class="bank-logo">
+
+        <div class="notification-actions">
+            <button class="notification-clear-btn" onclick="openNotificationPopup()">🗑️ Clear All</button>
+        </div>
+
+        <div id="notification-list"></div>
+    </div>
+
+
+    <div id="otp-popup1" class="otp-popup hidden">
+        <div class="otp-box">
+            <img src="assets/images/SafeBharat Bank Logo Design.png" alt="SafeBharat Bank Logo" class="bank-logo">
+            <h3>An OTP is sent to you Email Address (Update Mobile Number)</h3>
+            <input type="text" id="otpInput1" placeholder="Enter OTP">
+            <button id="verifyOtpBtn1" class="otp-save-btn">Verify OTP</button>
+            <p id="otpMessage1"></p>
+        </div>
+    </div>
+
+    <div id="otp-popup2" class="otp-popup hidden">
+        <div class="otp-box">
+            <img src="assets/images/SafeBharat Bank Logo Design.png" alt="SafeBharat Bank Logo" class="bank-logo">
+            <h3>An OTP is sent to you Email Address (Update Home Address)</h3>
+            <input type="text" id="otpInput2" placeholder="Enter OTP">
+            <button id="verifyOtpBtn2" class="otp-save-btn">Verify OTP</button>
+            <p id="otpMessage2"></p>
+        </div>
+    </div>
+
+    <div id="popup-blur" class="otp-popup hidden" style="display:none;">
+        <div class="popup-box">
+            <h2>OTP Verification</h2>
+            <img src="assets/images/SafeBharat Bank Logo Design.png" alt="SafeBharat Bank Logo" class="bank-logo">
+            <label for="oldEmailOtp">Old Email OTP</label>
+            <input type="text" id="oldEmailOtp" placeholder="Enter old email OTP" />
+
+            <label for="newEmailOtp">New Email OTP</label>
+            <input type="text" id="newEmailOtp" placeholder="Enter new email OTP" />
+
+            <div id="otp-message" style="text-align: center; margin: 10px 0;"></div>
+
+            <div class="btn-group">
+                <button class="cancel-btn" onclick="closePopup()">Cancel</button>
+                <button class="submit-btn" onclick="submitOtp()">Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="otp-popup4" class="otp-popup hidden">
+        <div class="otp-box">
+            <img src="assets/images/SafeBharat Bank Logo Design.png" alt="SafeBharat Bank Logo" class="bank-logo">
+            <h3>An OTP is sent to you Email Address (Action Take Request) </h3>
+            <input type="text" id="otpInput4" placeholder="Enter OTP">
+            <button id="verifyOtpBtn4" class="otp-save-btn">Verify OTP</button>
+            <p id="otpMessage4"></p>
+        </div>
+    </div>
+
+    <div id="generatepaymentpasswordpopup" class="otp-popup hidden">
+        <div class="otp-box">
+            <img src="assets/images/SafeBharat Bank Logo Design.png" alt="SafeBharat Bank Logo" class="bank-logo">
+            <h3>An OTP is sent to you Email Address (Generate Payment Password) </h3>
+            <input type="text" id="otpInput-generatepaymentpassword" placeholder="Enter OTP">
+            <button id="verifyOtpBtn-generatepaymentpassword" class="otp-save-btn">Verify OTP</button>
+            <p id="otpMessage-generatepaymentpassword"></p>
+        </div>
+    </div>
+
+    <div id="paymentWarningPopup" class="popup-wrapper">
+        <div class="popup-box">
+            <p class="popup-message">
+                <img src="assets/images/SafeBharat Bank Logo Design.png" alt="SafeBharat Bank Logo" class="bank-logo">
+                You have not generated Payment password yet!<br />
+                Please generate the payment password and do the transaction.
+            </p>
+            <button onclick="closePopofNotes()">OK</button>
+        </div>
+    </div>
+
+
+    <div id="payment-popup" class="popup-container">
+        <div class="popup-box">
+
+            <img src="assets/images/SafeBharat Bank Logo Design.png" alt="SafeBharat Bank Logo" class="bank-logo">
+            <div style="text-align: center;">
+                <h1 class="walletgo"><span class="w">Wallet</span><span class="g">Go</span></h1>
+            </div>
+            <h2>Two Step Verification</h2>
+            <div class="otp-section">
+                <p>An OTP has been sent to your registered email. Please enter it below:</p>
+                <input type="text" id="payment-otp" placeholder="Enter 6-digit OTP" maxlength="6" />
+            </div>
+            <div id="status-gif-container" style="text-align:center; margin-top:10px;">
+                <img id="status-gif" src="assets/images/loading.gif" alt="Loading..."
+                    style="max-width: 80px; display: none; margin: 0 auto; display: block;" />
+            </div>
+
+            <p id="processing-status" style="text-align:center;"></p>
+            <div class="popup-buttons">
+                <button onclick="submitPaymentOtp()">Verify & Proceed</button>
+                <button onclick="closePaymentPopup()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div id="sendmoney-popup" class="sendmoney-popup-container">
+        <div class="sendmoney-popup-box">
+            <img src="assets/images/SafeBharat Bank Logo Design.png" alt="SafeBharat Bank Logo" class="bank-logo">
+            <div style="text-align: center;">
+                <h1 class="walletgo"><span class="w">Wallet</span><span class="g">Go</span></h1>
+            </div>
+
+            <div style="text-align:center; width:100%;">
+                <h2>Confirm Your Payment</h2>
+            </div>
+
+            <div class="sendmoney-otp-section">
+                <p>An OTP has been sent to your registered email. Please enter it below:</p>
+                <input type="text" id="sendmoney-payment-otp" placeholder="Enter 6-digit OTP" maxlength="6" />
+            </div>
+            <div id="status-gif-container" style="text-align:center; margin-top:10px;">
+                <img id="status-gif-sendmoney" src="assets/images/loading.gif" alt="Loading..."
+                    style="max-width: 80px; display: none; margin: 0 auto; display: block;" />
+            </div>
+            <p id="sendmoney-processing-status" style="text-align:center;"></p>
+            <div class="sendmoney-popup-buttons">
+                <button onclick="submitSendMoneyOtpofUser()">Verify & Proceed</button>
+                <button onclick="closeSendMoneyPopup()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div id="pay-loan-popup" class="sendmoney-popup-container">
+        <div class="sendmoney-popup-box">
+
+           
+            <img src="assets/images/SafeBharat Bank Logo Design.png" alt="SafeBharat Bank Logo" class="bank-logo">
+             <div style="text-align: center;">
+                <h1 class="walletgo"><span class="w">Wallet</span><span class="g">Go</span></h1>
+            </div>
+            <div style="text-align:center; width:100%;">
+                <h2>Confirm Your Payment</h2>
+            </div>
+
+            <div class="sendmoney-otp-section">
+                <p>An OTP has been sent to your registered email. Please enter it below:</p>
+                <input type="text" id="payloan-payment-otp" placeholder="Enter 6-digit OTP" maxlength="6" />
+            </div>
+            <div id="sendmoney-status-gif-container" style="text-align:center; margin-top:10px;">
+                <img id="sendmoney-status-gif" src="assets/images/loading.gif" alt="Loading..."
+                    style="max-width: 80px; display: none;" />
+            </div>
+            <p id="payloan-processing-status" style="text-align:center;"></p>
+            <div class="sendmoney-popup-buttons">
+                <button onclick="submitSendMoneyOtp()">Verify & Proceed</button>
+                <button onclick="closeSendMoneyPopupofLoanPayment()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <div id="blur-background" style="
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(255,255,255,0.3);
+    backdrop-filter: blur(5px);
+    z-index: 999;
+"></div>
+
+    <div id="delete-account-popup" class="delete-popup-box" style="
+    display: none;
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: #00d4ff;  /* semicolon added */
+    padding: 20px;
+    z-index: 1000;
+">
+
+        <div class="delete-popup-content">
+            <h3>DELETING YOUR BANK ACCOUNT</h3>
+            <ul id="delete-steps-list">
+                <li><span>1. Gathering Personal Information</span><span id="delete-step-1-status">Not started</span>
+                </li>
+                <li><span>2. Checking Pending Loan</span><span id="delete-step-2-status">Not started</span></li>
+                <li><span>3. Deleting Transaction History</span><span id="delete-step-3-status">Not started</span></li>
+                <li><span>4. Deleting Notifications</span><span id="delete-step-4-status">Not started</span></li>
+                <li><span>5. Deleting Contacts</span><span id="delete-step-5-status">Not started</span></li>
+                <li><span>6. Deleting Your Account</span><span id="delete-step-6-status">Not started</span></li>
+            </ul>
+            <button id="delete-close-btn">Close</button>
+        </div>
+    </div>
+
+
+
+    <div id="sender-popup-blur" class="popup-blur hidden">
+        <div class="popup-box">
+            <h2>Confirm Receiver Details</h2>
+
+            <div class="transfer-images">
+                <img id="sender-dp" src="assets/images/your-profile.png" alt="Your Profile" class="profile-dp">
+
+                <img src="assets/images/cF6PdBQ28c.gif" alt="Transfer Arrow" class="arrow-gif">
+
+                <img id="receiver-dp" src="assets/images/receiver-profile.png" alt="Receiver Profile"
+                    class="profile-dp">
+            </div>
+
+            <p><strong>Name:</strong> <span id="sender-name"></span></p>
+            <p><strong>Aadhaar:</strong> <span id="sender-aadhar"></span></p>
+            <p><strong>Mobile:</strong> <span id="sender-mobile"></span></p>
+
+            <div class="popup-actions">
+                <button id="confirm-payment">Proceed</button>
+                <button id="cancel-payment">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="logout-popup-blur" class="hidden">
+        <div class="popup-box">
+            <div class="spinner"></div>
+            <h2>Logging out...</h2>
+        </div>
+    </div>
+
+    <div id="login-popup-blur" class="popup-blur hidden">
+        <div class="popup-box">
+            <img src="assets/images/SafeBharat Bank Logo Design.png" alt="SafeBharat Logo" class="popup-logo">
+            <h2>🔐 Logging in...</h2>
+            <p>Please wait while we prepare your dashboard</p>
+            <div class="spinner"></div>
+        </div>
+    </div>
+    <div id="contact-popup-blur" class="contact-popup-blur contact-hidden">
+        <div class="contact-popup-box">
+            <div style="text-align: center;">
+                <h1 class="walletgo"><span class="w">Wallet</span><span class="g">Go</span></h1>
+                <h5>where money meets freedom</h5>
+            </div>
+            <br>
+            <h2>➕ Add New Contact</h2>
+
+            <label>Name:</label>
+            <input type="text" id="popup-contact-name" placeholder="Enter Name">
+            <small id="error-name" class="contact-error"></small>
+
+            <label>Aadhaar:</label>
+            <input type="text" id="popup-contact-aadhar" placeholder="Enter Aadhaar (12 digits) or empty"
+                maxlength="12">
+            <small id="error-aadhar" class="contact-error"></small>
+
+            <label>Mobile:</label>
+            <input type="text" id="popup-contact-mobile" placeholder="Enter Mobile" maxlength="15">
+            <small id="error-mobile" class="contact-error"></small>
+
+            <div class="contact-popup-actions">
+                <button onclick="saveContact()">Save</button>
+                <button onclick="closeContactPopup()">Cancel</button>
+            </div>
+            <br>
+            <small id="contact-message" class="contact-error"
+                style="text-align: center; display: block; font-size: 18px; font-weight: bold; margin-top: 5px;">
+            </small>
+
+        </div>
+    </div>
+    <div id="notification-popup-blur" class="notification-popup-blur notification-hidden">
+        <div class="notification-popup-box">
+            <h3 class="popup-title">⚠️ Confirm Deletion</h3>
+            <p class="popup-subtitle">Type <b>"Delete My Message"</b> below to confirm</p>
+            <input type="text" id="notification-confirm-input" placeholder='Delete My Message'>
+            <div class="notification-popup-actions">
+                <button class="notification-cancel-btn" onclick="closeNotificationPopup()">Cancel</button>
+                <button class="notification-confirm-btn" onclick="confirmNotificationClear()">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="requestMoneyPopup" class="modern-popup hidden">
+        <div class="modern-popup-content">
+            <div style="text-align: center;">
+                <h1 class="walletgo"><span class="w">Wallet</span><span class="g">Go</span></h1>
+                <h5>where money meets freedom</h5>
+            </div>
+
+            <h2>Request Money</h2>
+
+            <label for="receiverMobile">Mobile Number</label>
+            <input type="text" id="receiverMobile" oninput="searchContactstorequest(this.value)"
+                placeholder="Start typing contact...">
+            <div id="contact-suggestions-request" class="modern-suggestions-box"></div>
+
+            <label for="requestAmount">Amount</label>
+            <input type="number" id="requestAmount" placeholder="Enter amount">
+
+            <label for="requestMessage">Message</label>
+            <textarea id="requestMessage" placeholder="Optional message"></textarea>
+
+            <div class="modern-popup-buttons">
+                <button id="sendRequestBtn" class="modern-send-btn">Send Request</button>
+                <button id="closePopupBtn" class="modern-close-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="indexSessionPopup.js"></script>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="assets/js/logged js/notification.js"></script>
+    <script src="assets/js/logged js/payment.js"></script>
+    <script src="assets/js/login js/admin.js"></script>
+    <script src="assets/js/logged js/editprofile.js"></script>
+    <script src="assets/js/logged js/pop.js"></script>
+    <script src="assets/js/logged js/dynamic1.js"></script>
+    <script src="assets/js/logged js/loan.js"></script>
+    <script src="assets/js/login js/submitForm.js"></script>
+</body>
+</html>
